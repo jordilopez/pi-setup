@@ -5,7 +5,7 @@
  * This intentionally uses only Node.js built-ins so it works before install.
  */
 
-import { readFileSync, statSync } from "node:fs";
+import { readFileSync, readdirSync, statSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -32,7 +32,7 @@ for (const relativePath of requiredFiles) {
 if (errors.length === 0) ok(`${requiredFiles.length} bootstrap files present`);
 
 console.log("\n=== Resource directories ===");
-for (const directory of ["skills", "extensions"]) {
+for (const directory of ["skills", "extensions", "prompts"]) {
   if (!exists(join(ROOT, directory))) {
     fail(`MISSING directory: ${directory}/`);
   }
@@ -91,7 +91,15 @@ try {
     let allExist = true;
     for (const [type, paths] of Object.entries(pi)) {
       for (const relativePath of paths) {
-        if (!exists(join(ROOT, relativePath))) {
+        const absolutePath = join(ROOT, relativePath);
+        const matchesGlob = relativePath.includes("*")
+          ? readdirSync(join(ROOT, relativePath.slice(0, relativePath.lastIndexOf("/")))).some((file) =>
+              new RegExp(`^${relativePath.split("/").at(-1)?.replaceAll(".", "\\.").replaceAll("*", ".*")}$`).test(
+                file,
+              ),
+            )
+          : exists(absolutePath);
+        if (!matchesGlob) {
           fail(`MISSING manifest path: pi.${type}: ${relativePath}`);
           allExist = false;
         }
