@@ -53,7 +53,13 @@ Run `git status --short` and look at two things:
 
 Never silently skip either category — they may be forgotten work or related fixes.
 
-### 3. Commit
+### 3. Check project knowledge
+
+Before committing, inspect the repository instructions and root for an established project Brain (for example `brain/`) or ADR registry (for example `docs/decisions/`, `docs/adr/`, or `.adr-dir`). Follow the project's own instructions and existing format; do not create a Brain, registry, or new convention.
+
+Compare the staged changes with the existing knowledge and decision records. If the changes implement or alter a significant architectural/product decision, update the relevant Brain entry and/or add or amend an ADR according to the existing convention. Routine implementation changes do not need an ADR. Include any warranted knowledge update in the appropriate commit group, and verify it is staged alongside the related changes. If no Brain or ADR registry exists, or no material decision changed, leave knowledge files untouched.
+
+### 4. Commit
 
 - Write a **conventional commit message**: `<type>(<scope>): <summary>`
   - Types: `feat`, `fix`, `refactor`, `test`, `chore`, `docs`, `style`
