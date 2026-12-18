@@ -58,7 +58,9 @@ For every group, specify:
 Do not hide unrelated or pre-existing changes. Mark them as `leave untouched`
 or assign them to a separate group.
 
-## 3. Plan cleanup, tests, and docs
+## 3. Check project knowledge and plan cleanup, tests, and docs
+
+Inspect the repository instructions and root for an established project Brain (for example `brain/`) or ADR registry (for example `docs/decisions/`, `docs/adr/`, or `.adr-dir`). Follow the project's own instructions and existing format; do not create a Brain, registry, or new convention. Compare the proposed changes with existing knowledge and decision records. When the changes implement or alter a significant architectural/product decision, plan the relevant Brain update and/or ADR using the established convention, and include its exact path in the appropriate commit group. Routine implementation changes do not need an ADR. If no Brain or registry exists, or no material decision changed, state that knowledge records are not applicable and leave them untouched.
 
 Tests and docs are required artifacts when they apply, not optional polish:
 
