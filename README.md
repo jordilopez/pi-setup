@@ -75,12 +75,14 @@ Skills work as direct prompts through Pi:
 /skill:frontend-tip
 /skill:component-docs
 /skill:write-stories
+/skill:ui-review
 ```
 
 The Storybook skills require Storybook 11 or later for CLI guidance and run
 its commands from the package where Storybook is installed. `component-docs`
 falls back to reading component source when a compatible version is absent;
-`write-stories` asks before installing or upgrading Storybook.
+`write-stories` asks before installing or upgrading Storybook, and `ui-review`
+creates a rendered review of selected or changed stories.
 
 The Git extension registers two interactive commands and two tools:
 
