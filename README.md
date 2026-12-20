@@ -73,7 +73,14 @@ Skills work as direct prompts through Pi:
 /skill:git-quick-commit
 /skill:jsdoc-docs
 /skill:frontend-tip
+/skill:component-docs
+/skill:write-stories
 ```
+
+The Storybook skills require Storybook 11 or later for CLI guidance and run
+its commands from the package where Storybook is installed. `component-docs`
+falls back to reading component source when a compatible version is absent;
+`write-stories` asks before installing or upgrading Storybook.
 
 The Git extension registers two interactive commands and two tools:
 
