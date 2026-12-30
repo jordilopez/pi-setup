@@ -1,6 +1,6 @@
 # Contributing to skills
 
-This package's skills live under `skills/<skill-name>/SKILL.md` and are
+This package's skills live under `skills/<category>/<skill-name>/SKILL.md` and are
 advertised to Pi agents through each skill's frontmatter `description:`
 field. The skill-matching step happens **before** any skill body is read,
 so a skill that fails to match at description time is invisible to the

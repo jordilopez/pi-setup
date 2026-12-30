@@ -117,7 +117,7 @@ When the user explicitly accepts the optional practice challenge:
 1. Ask where to create the project if it matters (default: the current
    working directory). Never scaffold without explicit acceptance.
 2. Resolve the absolute path of this skill's starter templates
-   (`skills/frontend-tip/templates/` in the pi-setup repo). If unknown,
+   (`skills/frontend/frontend-tip/templates/` in the pi-setup repo). If unknown,
    locate them with a find for `frontend-tip/templates` (search `~/.pi` and
    your development folders); if not found, ask the user where pi-setup is
    installed.

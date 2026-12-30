@@ -6,7 +6,7 @@ export default tseslint.config(
     ignores: [
       "node_modules/**",
       // Standalone starter templates with their own tooling.
-      "skills/frontend-tip/templates/**",
+      "skills/frontend/frontend-tip/templates/**",
     ],
   },
   eslint.configs.recommended,
