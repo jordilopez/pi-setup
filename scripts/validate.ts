@@ -118,7 +118,11 @@ try {
   if (exists(skillsDir)) {
     const dirs = readdirSync(skillsDir, { withFileTypes: true })
       .filter((d) => d.isDirectory())
-      .map((d) => d.name);
+      .flatMap((category) =>
+        readdirSync(join(skillsDir, category.name), { withFileTypes: true })
+          .filter((d) => d.isDirectory())
+          .map((d) => join(category.name, d.name)),
+      );
     let allMatch = true;
     for (const dir of dirs) {
       const skillMd = join(skillsDir, dir, "SKILL.md");
@@ -129,9 +133,10 @@ try {
       }
       const content = readFileSync(skillMd, "utf8");
       const nameMatch = content.match(/^name:\s*(.+)/m);
-      if (nameMatch?.[1]?.trim() !== dir) {
+      const name = dir.split("/").at(-1);
+      if (nameMatch?.[1]?.trim() !== name) {
         fail(
-          `MISMATCH skills/${dir}/SKILL.md name=${JSON.stringify(nameMatch?.[1]?.trim() ?? "(missing)")} expected=${dir}`,
+          `MISMATCH skills/${dir}/SKILL.md name=${JSON.stringify(nameMatch?.[1]?.trim() ?? "(missing)")} expected=${name}`,
         );
         allMatch = false;
       }
